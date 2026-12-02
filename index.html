@@ -335,6 +335,37 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
   color:var(--m);border:none;background:transparent;cursor:pointer;transition:all .2s}
 .mb i{font-size:.9rem}
 .mb.on{color:var(--a)}
+
+/* about + personal projects */
+.about{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:1.3rem 1.4rem;margin-bottom:2.2rem}
+.about p{font-size:.86rem;color:var(--m);line-height:1.75}
+.about strong{color:var(--t)}
+.skt{font-size:.78rem;color:var(--m);line-height:1.6}
+.ppg{display:grid;grid-template-columns:1fr;gap:1.4rem}
+@media(min-width:1300px){.ppg{grid-template-columns:1fr 1fr}}
+.ppc{background:var(--s);border:1px solid var(--b);border-radius:18px;overflow:hidden;transition:all .35s;display:flex;flex-direction:column}
+.ppc:hover{border-color:var(--bh);box-shadow:0 14px 44px var(--glow);transform:translateY(-4px)}
+.bframe{display:block;margin:1rem 1rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--b);background:#0b1120;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bbar{display:flex;align-items:center;gap:6px;padding:.5rem .7rem;background:rgba(255,255,255,.04);border-bottom:1px solid var(--b)}
+.bd{width:9px;height:9px;border-radius:50%}.bd.r{background:#ff5f57}.bd.y{background:#febc2e}.bd.g{background:#28c840}
+.burl{flex:1;margin-left:.6rem;padding:.2rem .6rem;border-radius:6px;background:rgba(255,255,255,.05);font-size:.68rem;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.burl i{color:#34d399;margin-right:.35rem;font-size:.6rem}
+.bshot{position:relative;aspect-ratio:16/10;overflow:hidden}
+.bshot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.bframe:hover .bshot img{transform:scale(1.05)}
+.bopen{position:absolute;inset:auto 0 0 0;padding:.7rem;display:flex;gap:.45rem;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .3s}
+.bframe:hover .bopen{opacity:1}
+.ppb{padding:1.1rem 1.3rem 1.3rem}
+.ppt{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.05rem;color:var(--t)}
+.pps{font-size:.74rem;color:var(--a);margin:.15rem 0 .6rem}
+.ppd{font-size:.81rem;color:var(--m);line-height:1.65;margin-bottom:.8rem}
+.ppst{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.ppst span{font-family:'Space Grotesk',sans-serif;font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:20px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:#34d399}
+.pplink{display:inline-flex;align-items:center;gap:.45rem;margin-top:.95rem;font-size:.8rem;font-weight:600;color:var(--a);text-decoration:none}
+.pplink:hover{gap:.7rem}
+.ph .ptitle{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.8px;margin-bottom:.35rem}
+.ph .pdesc{font-size:.86rem;max-width:460px;margin-bottom:0}
+@media(min-width:821px){.mnav{display:none!important}}
 </style>
 </head>
 <body>
@@ -352,7 +383,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
     <button class="tb" onclick="go('edu',this)">Education</button>
     <button class="tb" onclick="go('exp',this)">Experience</button>
     <button class="tb" onclick="go('skills',this)">Skills</button>
-    <button class="tb" onclick="go('proj',this)">Projects</button>
+    <button class="tb" onclick="go('pp',this)">My Projects</button>
+    <button class="tb" onclick="go('proj',this)">Research</button>
     <button class="tb" onclick="go('ach',this)">Achievements</button>
   </div>
   <button class="thbtn" onclick="toggleTheme()" id="thbtn"><i class="fas fa-sun"></i></button>
@@ -364,7 +396,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
   <button class="mb" onclick="go('edu',this)"><i class="fas fa-graduation-cap"></i>Edu</button>
   <button class="mb" onclick="go('exp',this)"><i class="fas fa-briefcase"></i>Work</button>
   <button class="mb" onclick="go('skills',this)"><i class="fas fa-code"></i>Skills</button>
-  <button class="mb" onclick="go('proj',this)"><i class="fas fa-flask"></i>Projects</button>
+  <button class="mb" onclick="go('pp',this)"><i class="fas fa-laptop-code"></i>Built</button>
+  <button class="mb" onclick="go('proj',this)"><i class="fas fa-flask"></i>Research</button>
   <button class="mb" onclick="go('ach',this)"><i class="fas fa-trophy"></i>Awards</button>
 </div>
 
@@ -427,26 +460,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
 
     <!-- HOME -->
     <div class="panel on" id="p-home">
+      <div class="about anim d1">
+        <div class="eyebrow">About</div>
+        <p>Operations professional with 8+ years of experience, including <strong>4 years 4 months</strong> leading operations and support at Vantage Circle (B2B SaaS) and 1 year 4 months as a Technical Account Manager at Amazon. I own the full customer journey from onboarding and setup to adoption and health checks for many enterprise clients running at the same time, and work daily with Product, Engineering, QA and Finance to close issues within SLA. I build <strong>AI-powered automations</strong> (Python, Claude Code, GPT-4), SOPs and Google Sheets / Excel trackers that cut manual work and turn ops data into action.</p>
+      </div>
       <div class="ph">
         <div class="eyebrow">Career Journey</div>
         <div class="ptitle">Work <em>Experience</em></div>
-        <p class="pdesc">8+ years across SaaS operations, e-commerce, and project delivery.</p>
+        <p class="pdesc">8+ years across SaaS operations, e-commerce and project delivery.</p>
       </div>
       <div class="tl">
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d1">
             <div class="xhead"><div class="xco">Vantage Circle</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>4 Yrs 4 Mo · Present</span></div>
-            <div class="xrole">Operations &amp; Support Lead</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · SaaS</div>
+            <div class="xrole">Operations and Support Lead (Customer Handling)</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · B2B SaaS — Vantage Circle, Vantage Fit</div>
             <ul class="xpts">
-              <li>Own the end-to-end client journey for enterprise customers of Vantage Circle and Vantage Fit: onboarding, platform setup, employee roll-out, adoption and periodic health checks.</li>
-              <li>Run several live client programs at once (wellness challenges, rewards campaigns); track participation, completion and outcomes and report them to client HR teams.</li>
-              <li>Single point of contact for escalations; work with Product, Engineering, QA and Finance to resolve issues within SLA, using Freshdesk and JIRA.</li>
-              <li>Analyse usage and support data in MySQL, Google Sheets and Excel; turn recurring pain points into fixes and process changes.</li>
-              <li>Wrote SOPs and help guides; built AI-powered automations (Python, Claude Code, GPT-4) for recurring status and ops reports, cutting manual effort and turnaround time.</li>
+              <li>Own the end-to-end client journey for enterprise customers: onboarding, platform setup and configuration, employee roll-out, adoption and periodic health checks.</li>
+              <li>Run several live client programs at the same time (wellness challenges, rewards campaigns); track participation, completion and outcomes, and publish reports to client HR teams.</li>
+              <li>Single point of contact for client escalations; work with Product, Engineering, QA and Finance to resolve issues and meet SLAs.</li>
+              <li>Run Freshdesk queues and SLA tracking; log and prioritise bugs and change requests in JIRA by customer impact.</li>
+              <li>Analyse usage, adoption and support data in MySQL, Google Sheets and Excel; turn recurring pain points into fixes and process changes.</li>
+              <li>Wrote SOPs, client templates and help guides; built AI-powered automations (Python, Claude Code, GPT-4) that create recurring status and ops reports, cutting manual effort and turnaround time.</li>
             </ul>
-            <div class="xchips"><span class="xchip">SQL</span><span class="xchip">SaaS</span><span class="xchip">Operations</span><span class="xchip">AI Automation</span><span class="xchip">SLAs · SOPs</span><span class="xchip">Onboarding</span></div>
+            <div class="xchips"><span class="xchip">Operations</span><span class="xchip">AI Automation</span><span class="xchip">SLAs · SOPs</span><span class="xchip">Freshdesk</span><span class="xchip">JIRA</span><span class="xchip">MySQL</span><span class="xchip">Google Sheets</span></div>
           </div>
         </div>
         <div class="tli">
@@ -454,59 +492,99 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
           <div class="xcard anim d2">
             <div class="xhead"><div class="xco">Amazon</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 4 Mo</span></div>
             <div class="xrole">Technical Account Manager</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Bangalore · E-Commerce</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Bangalore · E-commerce (Seller Central)</div>
             <ul class="xpts">
-              <li>Managed seller operations through Seller Central, ensuring efficient support and problem resolution.</li>
-              <li>Included in the 911 queue for India region for outstanding performance in handling critical issues.</li>
-              <li>Led seller onboarding, resolving complex seller queries with focus on high satisfaction.</li>
-              <li>Achieved key metrics: AHT, Positive Response Rate (PRR), and Resolve Rate.</li>
-              <li>Collaborated with cross-functional teams on merchant risk support issues.</li>
+              <li>Handled seller onboarding and critical escalations under strict SLAs; selected for the 911 Priority Queue (India) for the highest-priority cases.</li>
+              <li>Consistently a top performer on AHT, Positive Response Rate and Resolve Rate; coordinated merchant-risk, catalogue and payments teams on complex cases.</li>
             </ul>
-            <div class="xchips"><span class="xchip">Seller Central</span><span class="xchip">Account Mgmt</span><span class="xchip">AHT · PRR</span><span class="xchip">Merchant Risk</span></div>
+            <div class="xchips"><span class="xchip">Seller Central</span><span class="xchip">Escalations</span><span class="xchip">AHT · PRR</span><span class="xchip">Cross-team</span></div>
           </div>
         </div>
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d3">
-            <div class="xhead"><div class="xco">N.K Engineering Works</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 5 Mo</span></div>
-            <div class="xrole">Project Engineer (Electrical)</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Engineering</div>
+            <div class="xhead"><div class="xco">Mega Electricals</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Year</span></div>
+            <div class="xrole">Lead Project Manager, Execution &amp; Procurement</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Power transmission &amp; substation projects (AEGCL, APDCL)</div>
             <ul class="xpts">
-              <li>Tender implementation, documentation, and execution evaluating the bids.</li>
-              <li>Managed project bidding and vendor coordination, supporting project execution.</li>
-              <li>Streamlined documentation processes ensuring accurate reporting and timely bill submissions.</li>
+              <li>Ran 132 kV substation and line projects end to end: milestones, budget, vendors and procurement, coordinating client, contractor and site teams for on-time delivery.</li>
             </ul>
-            <div class="xchips"><span class="xchip">Tendering</span><span class="xchip">Vendor Coordination</span><span class="xchip">Documentation</span></div>
+            <div class="xchips"><span class="xchip">132 kV Projects</span><span class="xchip">Procurement</span><span class="xchip">Vendor Mgmt</span><span class="xchip">Delivery</span></div>
           </div>
         </div>
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d4">
-            <div class="xhead"><div class="xco">Mega Electricals</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Year</span></div>
-            <div class="xrole">Project Manager</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Infrastructure</div>
+            <div class="xhead"><div class="xco">N.K. Engineering Works</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 5 Mo</span></div>
+            <div class="xrole">Project Engineer, Operations, Execution &amp; Procurement</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · APDCL, BHEL and NTPC projects</div>
             <ul class="xpts">
-              <li>Executed high-impact electrical projects including 132 KV bay extension and single-circuit line construction.</li>
-              <li>Managed project deliverables and coordinated with stakeholders to ensure project success.</li>
+              <li>Owned tenders from bid to work order, procurement, billing and closure; single point of contact for stakeholder escalations.</li>
             </ul>
-            <div class="xchips"><span class="xchip">132 KV Projects</span><span class="xchip">Stakeholder Mgmt</span><span class="xchip">Delivery</span></div>
+            <div class="xchips"><span class="xchip">Tendering</span><span class="xchip">Billing</span><span class="xchip">Stakeholder Mgmt</span></div>
           </div>
         </div>
       </div>
-      <div class="nav-hints" style="margin-top:1.5rem">
-          <div class="nh" onclick="go('edu',document.querySelectorAll('.tb')[1])">
-            <i class="fas fa-graduation-cap"></i><span>Education &amp; Credentials</span><i class="fas fa-arrow-right arr"></i>
-          </div>
-          <div class="nh" onclick="go('skills',document.querySelectorAll('.tb')[3])">
-            <i class="fas fa-code"></i><span>Professional Skills</span><i class="fas fa-arrow-right arr"></i>
-          </div>
-          <div class="nh" onclick="go('proj',document.querySelectorAll('.tb')[4])">
-            <i class="fas fa-flask"></i><span>Projects &amp; Internships</span><i class="fas fa-arrow-right arr"></i>
-          </div>
-          <div class="nh" onclick="go('ach',document.querySelectorAll('.tb')[5])">
-            <i class="fas fa-trophy"></i><span>Achievements</span><i class="fas fa-arrow-right arr"></i>
+      <div class="ph" style="margin-top:2.6rem">
+        <div class="eyebrow">Built by me</div>
+        <div class="ptitle">My Personal <em>Projects</em></div>
+        <p class="pdesc">Live products I designed, built and run on my own. Click a preview to open the site.</p>
+      </div>
+      <div class="ppg">
+        <div class="ppc anim d1">
+          <a class="bframe" href="https://flood-relief.pages.dev/" target="_blank" rel="noopener" aria-label="Open Flood Relief Dashboard">
+            <div class="bbar"><span class="bd r"></span><span class="bd y"></span><span class="bd g"></span><span class="burl"><i class="fas fa-lock"></i>flood-relief.pages.dev</span></div>
+            <div class="bshot"><img src="shot-flood.jpg" alt="Flood Relief Dashboard website" loading="lazy"><span class="bopen"><i class="fas fa-arrow-up-right-from-square"></i>Open live site</span></div>
+          </a>
+          <div class="ppb">
+            <div class="ppt">Flood Relief Dashboard</div>
+            <div class="pps">Community relief drive · Assam · 2026</div>
+            <p class="ppd">Live dashboard I built and ran for a community flood-relief drive: ₹19.5 lakh+ from 1,000+ cash donors, goods, emergency SOS requests, 35+ villages and dispatch, all tracked live from Google Sheets. Partner websites pull its data through a public API.</p>
+            <div class="ppst"><span>₹19.5 L+ raised</span><span>1,000+ donors</span><span>35+ villages</span></div>
+            <div class="techs"><span class="tech">Cloudflare Pages</span><span class="tech">D1</span><span class="tech">Google Sheets</span><span class="tech">Public API</span></div>
+            <a class="pplink" href="https://flood-relief.pages.dev/" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
+        <div class="ppc anim d2">
+          <a class="bframe" href="https://downtownpremierleague.vercel.app/#home" target="_blank" rel="noopener" aria-label="Open Downtown Premier League">
+            <div class="bbar"><span class="bd r"></span><span class="bd y"></span><span class="bd g"></span><span class="burl"><i class="fas fa-lock"></i>downtownpremierleague.vercel.app</span></div>
+            <div class="bshot"><img src="shot-dpl.jpg" alt="Downtown Premier League website" loading="lazy"><span class="bopen"><i class="fas fa-arrow-up-right-from-square"></i>Open live site</span></div>
+          </a>
+          <div class="ppb">
+            <div class="ppt">Downtown Premier League</div>
+            <div class="pps">Local cricket league · Guwahati</div>
+            <p class="ppd">Official website for a 4-season local cricket league: animated match promos, live countdown, franchises, squads and league moments, plus a live player-auction app used on auction day.</p>
+            <div class="ppst"><span>4 seasons</span><span>4 franchises</span><span>Live auction</span></div>
+            <div class="techs"><span class="tech">Vercel</span><span class="tech">JavaScript</span><span class="tech">Motion design</span><span class="tech">Live app</span></div>
+            <a class="pplink" href="https://downtownpremierleague.vercel.app/#home" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="ph" style="margin:2rem 0 1rem"><div class="eyebrow">Also built</div></div>
+      <div class="pg">
+        <div class="pcard anim d3">
+          <div class="pt" style="background:linear-gradient(135deg,#0a1628,#0e2040)"><i class="fas fa-bolt"></i></div>
+          <div class="pb">
+            <div class="ptitle">Substation Operations Platform</div>
+            <div class="pdesc">Web app for hourly 132/33 kV substation readings with role-based access, audit trail and Excel export; gathered needs from field users and improved it from their feedback.</div>
+            <div class="techs"><span class="tech">Cloudflare Workers</span><span class="tech">D1</span><span class="tech">Role-based access</span></div>
+          </div>
+        </div>
+        <div class="pcard anim d4">
+          <div class="pt" style="background:linear-gradient(135deg,#080f20,#0d1a35)"><i class="fas fa-robot"></i></div>
+          <div class="pb">
+            <div class="ptitle">AI-Assisted Reporting</div>
+            <div class="pdesc">Automated client reports (activity, participation, points allocation) as branded PDFs from raw data, replacing hours of manual work per report.</div>
+            <div class="techs"><span class="tech">Python</span><span class="tech">Claude Code</span><span class="tech">GPT-4</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-hints" style="margin-top:2rem">
+        <div class="nh" onclick="go('edu',document.querySelectorAll('.tb')[1])"><i class="fas fa-graduation-cap"></i><span>Education &amp; Credentials</span><i class="fas fa-arrow-right arr"></i></div>
+        <div class="nh" onclick="go('skills',document.querySelectorAll('.tb')[3])"><i class="fas fa-code"></i><span>Core Competencies</span><i class="fas fa-arrow-right arr"></i></div>
+        <div class="nh" onclick="go('proj',document.querySelectorAll('.tb')[5])"><i class="fas fa-flask"></i><span>Research &amp; Internships</span><i class="fas fa-arrow-right arr"></i></div>
+        <div class="nh" onclick="go('ach',document.querySelectorAll('.tb')[6])"><i class="fas fa-trophy"></i><span>Achievements</span><i class="fas fa-arrow-right arr"></i></div>
+      </div>
     </div>
 
     <!-- EDUCATION -->
@@ -522,7 +600,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
           <div>
             <div class="edeg">M.Tech — Electrical Engineering, Power Systems</div>
             <div class="einst"><i class="fas fa-university"></i>Assam Engineering College (AEC)</div>
-            <div class="tags"><span class="tag tg">2023</span><span class="tag tgo"><i class="fas fa-star" style="margin-right:3px"></i>78.47% — 1st Class With Honours</span><span class="tag ta">Post Graduate</span></div>
+            <div class="tags"><span class="tag tg">2021 – 2023</span><span class="tag tgo"><i class="fas fa-star" style="margin-right:3px"></i>78.47% — 1st Class With Honours</span><span class="tag ta">Post Graduate</span></div>
           </div>
         </div>
         <div class="card ecard anim d2">
@@ -557,23 +635,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
       <div class="ph">
         <div class="eyebrow">Career Journey</div>
         <div class="ptitle">Work <em>Experience</em></div>
-        <p class="pdesc">8+ years across SaaS operations, e-commerce, and project delivery.</p>
+        <p class="pdesc">8+ years across SaaS operations, e-commerce and project delivery.</p>
       </div>
       <div class="tl">
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d1">
             <div class="xhead"><div class="xco">Vantage Circle</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>4 Yrs 4 Mo · Present</span></div>
-            <div class="xrole">Operations &amp; Support Lead</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · SaaS</div>
+            <div class="xrole">Operations and Support Lead (Customer Handling)</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · B2B SaaS — Vantage Circle, Vantage Fit</div>
             <ul class="xpts">
-              <li>Own the end-to-end client journey for enterprise customers of Vantage Circle and Vantage Fit: onboarding, platform setup, employee roll-out, adoption and periodic health checks.</li>
-              <li>Run several live client programs at once (wellness challenges, rewards campaigns); track participation, completion and outcomes and report them to client HR teams.</li>
-              <li>Single point of contact for escalations; work with Product, Engineering, QA and Finance to resolve issues within SLA, using Freshdesk and JIRA.</li>
-              <li>Analyse usage and support data in MySQL, Google Sheets and Excel; turn recurring pain points into fixes and process changes.</li>
-              <li>Wrote SOPs and help guides; built AI-powered automations (Python, Claude Code, GPT-4) for recurring status and ops reports, cutting manual effort and turnaround time.</li>
+              <li>Own the end-to-end client journey for enterprise customers: onboarding, platform setup and configuration, employee roll-out, adoption and periodic health checks.</li>
+              <li>Run several live client programs at the same time (wellness challenges, rewards campaigns); track participation, completion and outcomes, and publish reports to client HR teams.</li>
+              <li>Single point of contact for client escalations; work with Product, Engineering, QA and Finance to resolve issues and meet SLAs.</li>
+              <li>Run Freshdesk queues and SLA tracking; log and prioritise bugs and change requests in JIRA by customer impact.</li>
+              <li>Analyse usage, adoption and support data in MySQL, Google Sheets and Excel; turn recurring pain points into fixes and process changes.</li>
+              <li>Wrote SOPs, client templates and help guides; built AI-powered automations (Python, Claude Code, GPT-4) that create recurring status and ops reports, cutting manual effort and turnaround time.</li>
             </ul>
-            <div class="xchips"><span class="xchip">SQL</span><span class="xchip">SaaS</span><span class="xchip">Operations</span><span class="xchip">AI Automation</span><span class="xchip">SLAs · SOPs</span><span class="xchip">Onboarding</span></div>
+            <div class="xchips"><span class="xchip">Operations</span><span class="xchip">AI Automation</span><span class="xchip">SLAs · SOPs</span><span class="xchip">Freshdesk</span><span class="xchip">JIRA</span><span class="xchip">MySQL</span><span class="xchip">Google Sheets</span></div>
           </div>
         </div>
         <div class="tli">
@@ -581,42 +660,94 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
           <div class="xcard anim d2">
             <div class="xhead"><div class="xco">Amazon</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 4 Mo</span></div>
             <div class="xrole">Technical Account Manager</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Bangalore · E-Commerce</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Bangalore · E-commerce (Seller Central)</div>
             <ul class="xpts">
-              <li>Managed seller operations through Seller Central, ensuring efficient support and problem resolution.</li>
-              <li>Included in the 911 queue for India region for outstanding performance in handling critical issues.</li>
-              <li>Led seller onboarding, resolving complex seller queries with focus on high satisfaction.</li>
-              <li>Achieved key metrics: AHT, Positive Response Rate (PRR), and Resolve Rate.</li>
-              <li>Collaborated with cross-functional teams on merchant risk support issues.</li>
+              <li>Handled seller onboarding and critical escalations under strict SLAs; selected for the 911 Priority Queue (India) for the highest-priority cases.</li>
+              <li>Consistently a top performer on AHT, Positive Response Rate and Resolve Rate; coordinated merchant-risk, catalogue and payments teams on complex cases.</li>
             </ul>
-            <div class="xchips"><span class="xchip">Seller Central</span><span class="xchip">Account Mgmt</span><span class="xchip">AHT · PRR</span><span class="xchip">Merchant Risk</span></div>
+            <div class="xchips"><span class="xchip">Seller Central</span><span class="xchip">Escalations</span><span class="xchip">AHT · PRR</span><span class="xchip">Cross-team</span></div>
           </div>
         </div>
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d3">
-            <div class="xhead"><div class="xco">N.K Engineering Works</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 5 Mo</span></div>
-            <div class="xrole">Project Engineer (Electrical)</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Engineering</div>
+            <div class="xhead"><div class="xco">Mega Electricals</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Year</span></div>
+            <div class="xrole">Lead Project Manager, Execution &amp; Procurement</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Power transmission &amp; substation projects (AEGCL, APDCL)</div>
             <ul class="xpts">
-              <li>Tender implementation, documentation, and execution evaluating the bids.</li>
-              <li>Managed project bidding and vendor coordination, supporting project execution.</li>
-              <li>Streamlined documentation processes ensuring accurate reporting and timely bill submissions.</li>
+              <li>Ran 132 kV substation and line projects end to end: milestones, budget, vendors and procurement, coordinating client, contractor and site teams for on-time delivery.</li>
             </ul>
-            <div class="xchips"><span class="xchip">Tendering</span><span class="xchip">Vendor Coordination</span><span class="xchip">Documentation</span></div>
+            <div class="xchips"><span class="xchip">132 kV Projects</span><span class="xchip">Procurement</span><span class="xchip">Vendor Mgmt</span><span class="xchip">Delivery</span></div>
           </div>
         </div>
         <div class="tli">
           <div class="tldot"></div>
           <div class="xcard anim d4">
-            <div class="xhead"><div class="xco">Mega Electricals</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Year</span></div>
-            <div class="xrole">Project Manager</div>
-            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · Infrastructure</div>
+            <div class="xhead"><div class="xco">N.K. Engineering Works</div><span class="xbadge"><i class="fas fa-clock" style="margin-right:3px"></i>1 Yr 5 Mo</span></div>
+            <div class="xrole">Project Engineer, Operations, Execution &amp; Procurement</div>
+            <div class="xloc"><i class="fas fa-map-marker-alt" style="margin-right:3px"></i>Guwahati · APDCL, BHEL and NTPC projects</div>
             <ul class="xpts">
-              <li>Executed high-impact electrical projects including 132 KV bay extension and single-circuit line construction.</li>
-              <li>Managed project deliverables and coordinated with stakeholders to ensure project success.</li>
+              <li>Owned tenders from bid to work order, procurement, billing and closure; single point of contact for stakeholder escalations.</li>
             </ul>
-            <div class="xchips"><span class="xchip">132 KV Projects</span><span class="xchip">Stakeholder Mgmt</span><span class="xchip">Delivery</span></div>
+            <div class="xchips"><span class="xchip">Tendering</span><span class="xchip">Billing</span><span class="xchip">Stakeholder Mgmt</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL PROJECTS -->
+    <div class="panel" id="p-pp">
+      <div class="ph" >
+        <div class="eyebrow">Built by me</div>
+        <div class="ptitle">My Personal <em>Projects</em></div>
+        <p class="pdesc">Live products I designed, built and run on my own. Click a preview to open the site.</p>
+      </div>
+      <div class="ppg">
+        <div class="ppc anim d1">
+          <a class="bframe" href="https://flood-relief.pages.dev/" target="_blank" rel="noopener" aria-label="Open Flood Relief Dashboard">
+            <div class="bbar"><span class="bd r"></span><span class="bd y"></span><span class="bd g"></span><span class="burl"><i class="fas fa-lock"></i>flood-relief.pages.dev</span></div>
+            <div class="bshot"><img src="shot-flood.jpg" alt="Flood Relief Dashboard website" loading="lazy"><span class="bopen"><i class="fas fa-arrow-up-right-from-square"></i>Open live site</span></div>
+          </a>
+          <div class="ppb">
+            <div class="ppt">Flood Relief Dashboard</div>
+            <div class="pps">Community relief drive · Assam · 2026</div>
+            <p class="ppd">Live dashboard I built and ran for a community flood-relief drive: ₹19.5 lakh+ from 1,000+ cash donors, goods, emergency SOS requests, 35+ villages and dispatch, all tracked live from Google Sheets. Partner websites pull its data through a public API.</p>
+            <div class="ppst"><span>₹19.5 L+ raised</span><span>1,000+ donors</span><span>35+ villages</span></div>
+            <div class="techs"><span class="tech">Cloudflare Pages</span><span class="tech">D1</span><span class="tech">Google Sheets</span><span class="tech">Public API</span></div>
+            <a class="pplink" href="https://flood-relief.pages.dev/" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="ppc anim d2">
+          <a class="bframe" href="https://downtownpremierleague.vercel.app/#home" target="_blank" rel="noopener" aria-label="Open Downtown Premier League">
+            <div class="bbar"><span class="bd r"></span><span class="bd y"></span><span class="bd g"></span><span class="burl"><i class="fas fa-lock"></i>downtownpremierleague.vercel.app</span></div>
+            <div class="bshot"><img src="shot-dpl.jpg" alt="Downtown Premier League website" loading="lazy"><span class="bopen"><i class="fas fa-arrow-up-right-from-square"></i>Open live site</span></div>
+          </a>
+          <div class="ppb">
+            <div class="ppt">Downtown Premier League</div>
+            <div class="pps">Local cricket league · Guwahati</div>
+            <p class="ppd">Official website for a 4-season local cricket league: animated match promos, live countdown, franchises, squads and league moments, plus a live player-auction app used on auction day.</p>
+            <div class="ppst"><span>4 seasons</span><span>4 franchises</span><span>Live auction</span></div>
+            <div class="techs"><span class="tech">Vercel</span><span class="tech">JavaScript</span><span class="tech">Motion design</span><span class="tech">Live app</span></div>
+            <a class="pplink" href="https://downtownpremierleague.vercel.app/#home" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="ph" style="margin:2rem 0 1rem"><div class="eyebrow">Also built</div></div>
+      <div class="pg">
+        <div class="pcard anim d3">
+          <div class="pt" style="background:linear-gradient(135deg,#0a1628,#0e2040)"><i class="fas fa-bolt"></i></div>
+          <div class="pb">
+            <div class="ptitle">Substation Operations Platform</div>
+            <div class="pdesc">Web app for hourly 132/33 kV substation readings with role-based access, audit trail and Excel export; gathered needs from field users and improved it from their feedback.</div>
+            <div class="techs"><span class="tech">Cloudflare Workers</span><span class="tech">D1</span><span class="tech">Role-based access</span></div>
+          </div>
+        </div>
+        <div class="pcard anim d4">
+          <div class="pt" style="background:linear-gradient(135deg,#080f20,#0d1a35)"><i class="fas fa-robot"></i></div>
+          <div class="pb">
+            <div class="ptitle">AI-Assisted Reporting</div>
+            <div class="pdesc">Automated client reports (activity, participation, points allocation) as branded PDFs from raw data, replacing hours of manual work per report.</div>
+            <div class="techs"><span class="tech">Python</span><span class="tech">Claude Code</span><span class="tech">GPT-4</span></div>
           </div>
         </div>
       </div>
@@ -626,18 +757,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
     <div class="panel" id="p-skills">
       <div class="ph">
         <div class="eyebrow">Capabilities</div>
-        <div class="ptitle">Professional <em>Skillset</em></div>
-        <p class="pdesc">Core competencies across diverse industries and technical domains.</p>
+        <div class="ptitle">Core <em>Competencies</em></div>
+        <p class="pdesc">What I bring to an operations team.</p>
       </div>
       <div class="sg">
-        <div class="skc anim d1"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#00d4ff,#0284c7)"><i class="fas fa-database"></i></div><div><div class="skn">SQL &amp; Data Analysis</div><div class="sks">Reporting · Insights</div></div></div><div class="skbar"><div class="skfill" data-w="88"></div></div><div class="skpct">88%</div></div>
-        <div class="skc anim d2"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)"><i class="fas fa-users"></i></div><div><div class="skn">Operations Management</div><div class="sks">SLAs · SOPs · Escalations</div></div></div><div class="skbar"><div class="skfill" data-w="92"></div></div><div class="skpct">92%</div></div>
-        <div class="skc anim d3"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#60a5fa,#3b82f6)"><i class="fas fa-store"></i></div><div><div class="skn">Amazon Seller Central</div><div class="sks">TAM · Seller Ops</div></div></div><div class="skbar"><div class="skfill" data-w="85"></div></div><div class="skpct">85%</div></div>
-        <div class="skc anim d4"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)"><i class="fas fa-tasks"></i></div><div><div class="skn">Project Management</div><div class="sks">Vendor · Bids · Delivery</div></div></div><div class="skbar"><div class="skfill" data-w="83"></div></div><div class="skpct">83%</div></div>
-        <div class="skc anim d5"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#7dd3fc,#38bdf8)"><i class="fas fa-bolt"></i></div><div><div class="skn">PLC / DCS &amp; SCADA</div><div class="sks">Automation · Ladder Logic</div></div></div><div class="skbar"><div class="skfill" data-w="78"></div></div><div class="skpct">78%</div></div>
-        <div class="skc anim d6"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#bae6fd,#7dd3fc)"><i class="fas fa-brain"></i></div><div><div class="skn">Neural Networks &amp; Matlab</div><div class="sks">Power Quality Research</div></div></div><div class="skbar"><div class="skfill" data-w="72"></div></div><div class="skpct">72%</div></div>
-        <div class="skc anim d1"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#10a37f,#0d8a6d)"><i class="fas fa-robot"></i></div><div><div class="skn">ChatGPT &amp; AI Tools</div><div class="sks">Prompt Engineering · Automation</div></div></div><div class="skbar"><div class="skfill" data-w="82"></div></div><div class="skpct">82%</div></div>
-        <div class="skc anim d2"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#cc785c,#b5694f)"><i class="fas fa-terminal"></i></div><div><div class="skn">Claude &amp; Claude Code</div><div class="sks">AI-assisted Dev · Workflow Automation</div></div></div><div class="skbar"><div class="skfill" data-w="80"></div></div><div class="skpct">80%</div></div>
+        <div class="skc anim d1"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#00d4ff,#0284c7)"><i class="fas fa-gears"></i></div><div><div class="skn">Operations</div></div></div><p class="skt">Customer lifecycle ownership, onboarding and implementation, multi-program tracking, escalation handling, SLA management, SOP design, process improvement</p></div>
+        <div class="skc anim d2"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)"><i class="fas fa-robot"></i></div><div><div class="skn">Automation &amp; AI</div></div></div><p class="skt">Python, Claude Code, GPT-4 prompt engineering, automated reports, templates and knowledge-base content</p></div>
+        <div class="skc anim d3"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#60a5fa,#3b82f6)"><i class="fas fa-table"></i></div><div><div class="skn">Data &amp; Reporting</div></div></div><p class="skt">Google Sheets, Excel (pivots, lookups, dashboards), MySQL / SQL, weekly status and MIS reporting</p></div>
+        <div class="skc anim d4"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)"><i class="fas fa-headset"></i></div><div><div class="skn">Customer Handling</div></div></div><p class="skt">Client health checks, adoption and engagement tracking, feedback loops, retention, empathetic handling of difficult conversations</p></div>
+        <div class="skc anim d5"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#7dd3fc,#38bdf8)"><i class="fas fa-diagram-project"></i></div><div><div class="skn">Project Delivery</div></div></div><p class="skt">Milestones, budgets, procurement and vendor management on 132 kV substation and line projects</p></div>
+        <div class="skc anim d6"><div class="skh"><div class="skico" style="background:linear-gradient(135deg,#bae6fd,#7dd3fc)"><i class="fas fa-toolbox"></i></div><div><div class="skn">Tools</div></div></div><p class="skt">Freshdesk, JIRA, Google Workspace, Excel, MySQL, Python, Cloudflare, GitHub</p></div>
       </div>
       <div class="eyebrow" style="margin-bottom:.8rem">Soft Skills</div>
       <div class="softg">
@@ -726,7 +855,7 @@ function fr(){
 addEventListener('resize',()=>{rs();mk()});rs();mk();fr();
 
 /* ── TAB SWITCH ── */
-const map={home:'p-home',edu:'p-edu',exp:'p-exp',skills:'p-skills',proj:'p-proj',ach:'p-ach'};
+const map={home:'p-home',edu:'p-edu',exp:'p-exp',skills:'p-skills',proj:'p-proj',pp:'p-pp',ach:'p-ach'};
 function go(id,btn){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tb,.mb').forEach(b=>b.classList.remove('on'));
